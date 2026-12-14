@@ -114,7 +114,7 @@ def pick() -> str:
         # no candidate without one of those anchors may enter the pool.
         anchors = ("rang", "snooze", "set me", "screamed at 7:00",
                    "set myself")
-        if not any(anchor in line for anchor in anchors):
+        if not any(anchor in line.lower() for anchor in anchors):
             raise SystemExit("candidate %d is no alarm excuse" % i)
         ranked.append((score(i), -i, line))
     ranked.sort(reverse=True)
